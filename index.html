@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="high-contrast-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brian's Waxers Game Day Hub | Everett Dubeau #17</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Dashboard Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Live Game Day Ticker -->
+  <div class="ticker-bar" aria-label="Game Day News Ticker">
+    <div class="ticker-label">
+      <i class="fa-solid fa-tower-broadcast"></i> Game Day Live
+    </div>
+    <div class="ticker-track">
+      <span><i class="fa-solid fa-hockey-puck"></i> EVERETT DUBEAU #17 • MARKHAM WAXERS U18 AAA</span>
+      <span><i class="fa-solid fa-trophy"></i> OMHA AAA 2026–2027 REGULAR SEASON • DIVISION 83562</span>
+      <span><i class="fa-solid fa-chart-column"></i> GAMESHEET STATS • AUTO-REFRESH EVERY 30 MINUTES</span>
+      <span><i class="fa-solid fa-chart-line"></i> MYHOCKEYRANKINGS TEAM #4156 • CATEGORY v=138</span>
+      <span><i class="fa-solid fa-clipboard-list"></i> BRIAN'S GAME DAY HUB • NOTES AUTO-SAVED LOCALLY</span>
+      <!-- Duplicate loop for seamless scroll -->
+      <span><i class="fa-solid fa-hockey-puck"></i> EVERETT DUBEAU #17 • MARKHAM WAXERS U18 AAA</span>
+      <span><i class="fa-solid fa-trophy"></i> OMHA AAA 2026–2027 REGULAR SEASON • DIVISION 83562</span>
+      <span><i class="fa-solid fa-chart-column"></i> GAMESHEET STATS • AUTO-REFRESH EVERY 30 MINUTES</span>
+      <span><i class="fa-solid fa-chart-line"></i> MYHOCKEYRANKINGS TEAM #4156 • CATEGORY v=138</span>
+      <span><i class="fa-solid fa-clipboard-list"></i> BRIAN'S GAME DAY HUB • NOTES AUTO-SAVED LOCALLY</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="brand-group">
+        <div class="avatar-wrapper" title="Everett Dubeau #17 — Markham Waxers">
+          <img id="playerAvatarImg" src="assets/everett-17.jpg" alt="Everett Dubeau #17 in Markham Waxers blue jersey" />
+          <span class="avatar-number-pill">#17</span>
+          <button id="avatarUploadBtn" class="avatar-edit-btn" type="button" aria-label="Change player photo">
+            <i class="fa-solid fa-camera"></i>
+            <span>Change Photo</span>
+          </button>
+          <input id="avatarFileInput" type="file" accept="image/*" hidden />
+        </div>
+
+        <div>
+          <div class="brand-badges">
+            <span class="pill-badge"><i class="fa-solid fa-hockey-puck"></i> OMHA U18 AAA Hub</span>
+            <span class="pill-badge red"><i class="fa-solid fa-tv"></i> Brian's Game Day Hub</span>
+          </div>
+          <h1 class="hero-title">Everett Dubeau <span>#17</span> &amp; Markham Waxers U18 AAA</h1>
+          <p class="hero-subtitle">2026–2027 Season Command Center • Scouting, Schedule, OMHA Standings, GameSheet Stats &amp; MHR Analytics</p>
+        </div>
+      </div>
+
+      <div class="header-widgets">
+        <div class="clock-box">
+          <div id="clockTime" class="clock-time">--:--:--</div>
+          <div id="clockDate" class="clock-date">Loading date...</div>
+        </div>
+
+        <div class="refresh-box">
+          <span><i class="fa-solid fa-rotate"></i> Refresh in: <span id="refreshTimer" class="refresh-timer">30:00</span></span>
+          <button id="manualRefreshBtn" class="btn btn-sm" type="button" title="Refresh Now">
+            <i class="fa-solid fa-arrows-rotate"></i> Refresh
+          </button>
+          <button id="pauseRefreshBtn" class="btn btn-sm" type="button">
+            <i class="fa-solid fa-pause"></i> Pause
+          </button>
+          <span id="lastUpdated" class="refresh-updated">Updated: --:--</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls: 3-Way Theme Switcher, Actions, Search & Hub Filters -->
+    <section class="control-strip" aria-label="Dashboard Controls">
+      <div class="control-row">
+        <div class="theme-switcher" role="group" aria-label="Dashboard Theme Switcher">
+          <span class="theme-label"><i class="fa-solid fa-palette"></i> Theme:</span>
+          <button class="theme-btn active" type="button" data-theme-choice="high-contrast-light" aria-pressed="true">
+            <i class="fa-solid fa-sun"></i> High-Contrast Tiles (Light)
+          </button>
+          <button class="theme-btn" type="button" data-theme-choice="classic-sportsbar" aria-pressed="false">
+            <i class="fa-solid fa-beer-mug-empty"></i> Sports-Bar Grid
+          </button>
+          <button class="theme-btn" type="button" data-theme-choice="sleek-arena" aria-pressed="false">
+            <i class="fa-solid fa-bolt"></i> Sleek Arena (Dark)
+          </button>
+        </div>
+
+        <div class="quick-actions">
+          <button id="openNotepadBtn" class="btn" type="button">
+            <i class="fa-solid fa-clipboard-list"></i> Brian's Game Day Note
+          </button>
+          <button id="openAllBtn" class="btn btn-primary" type="button">
+            <i class="fa-solid fa-up-right-from-square"></i> Open All Game Day Tabs
+          </button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="search-jump-group">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="searchInput" type="search" placeholder="Filter links, stats, teams, or tags..." aria-label="Search dashboard links" />
+          </div>
+          <select id="fastJumpSelect" class="fast-jump-select" aria-label="Fast Jump to Site"></select>
+        </div>
+      </div>
+
+      <div id="filterPills" class="filter-pills" role="tablist" aria-label="Category Filters"></div>
+    </section>
+
+    <!-- Dynamic 5-Hub Grid -->
+    <div id="hubsContainer"></div>
+
+    <!-- Empty Filter State -->
+    <div id="emptyState" class="empty-state">
+      <i class="fa-solid fa-hockey-puck" style="font-size: 2rem; margin-bottom: 10px;"></i>
+      <p><strong>No links match your filter.</strong> Try clearing your search box or selecting "All Hubs".</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span><strong>Markham Waxers U18 AAA</strong> • Everett Dubeau #17 Game Day Dashboard</span>
+      <span>Built for Elliot &amp; Brian • Modular Antigravity Web Project</span>
+    </footer>
+  </main>
+
+  <!-- Brian's Game Day Notepad Modal -->
+  <div id="notepadModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="notepadHeading">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="notepadHeading"><i class="fa-solid fa-clipboard-list"></i> Brian's Game Day Note</h3>
+        <button id="closeNotepadBtn" class="btn btn-sm" type="button" aria-label="Close Notepad">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="noteRink">Rink / Pad #</label>
+            <input id="noteRink" type="text" placeholder="e.g., Centennial Pad 1" />
+          </div>
+          <div class="form-field">
+            <label for="noteJersey">Jersey Color</label>
+            <select id="noteJersey">
+              <option value="Waxers Royal Blue (Home)">Waxers Royal Blue (Home)</option>
+              <option value="Waxers White (Away)">Waxers White (Away)</option>
+              <option value="Waxers Alternate / Practice">Waxers Alternate / Practice</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="noteWarmup">Warmup / Puck Drop</label>
+            <input id="noteWarmup" type="text" placeholder="e.g., 6:15 PM warmup / 7:00 PM drop" />
+          </div>
+          <div class="form-field">
+            <label for="noteOpponent">Opponent</label>
+            <input id="noteOpponent" type="text" placeholder="e.g., York Simcoe Express" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="noteBody">Scout &amp; Dad Game Notes (Lines, Shifts, Special Teams)</label>
+          <textarea id="noteBody" placeholder="Track Everett #17 shifts, linemates, PP/PK units, and key plays..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="clearNotepadBtn" class="btn btn-sm" type="button">
+          <i class="fa-solid fa-trash-can"></i> Clear
+        </button>
+        <button id="saveNotepadBtn" class="btn btn-primary btn-sm" type="button">
+          <i class="fa-solid fa-floppy-disk"></i> Save &amp; Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Dashboard Link Preview Modal -->
+  <div id="previewModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <h3 id="previewTitle">Site Preview</h3>
+        <div style="display: flex; gap: 8px;">
+          <a id="previewPopoutLink" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Pop Out in New Tab
+          </a>
+          <button id="closePreviewBtn" class="btn btn-sm" type="button" aria-label="Close Preview">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column;">
+        <div class="preview-notice">
+          <span><i class="fa-solid fa-circle-info"></i> Some sports sites block inline embedding (<code>X-Frame-Options</code>). If the box below appears blank, click <strong>Pop Out in New Tab</strong>.</span>
+        </div>
+        <div class="preview-frame-wrap">
+          <iframe id="previewIframe" title="External Hockey Site Preview" referrerpolicy="no-referrer"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- App Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
